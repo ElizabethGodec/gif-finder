@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIF Explorer</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <script defer src="js/main.js"></script>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo">GIF Explorer</div>
+    <ul>
+      <li><button id="search-tab">Search</button></li>
+      <li><button id="trending-tab">Trending</button></li>
+      <li><button id="view-favorites">Favorites</button></li>
+      <li><a href="documentation.html" target="_blank"><button>Docs</button></a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="controls">
+      <input type="text" id="searchterm" placeholder="Search for GIFs..." autofocus />
+      <select id="limit">
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="30">30</option>
+        <option value="40">40</option>
+        <option value="50" selected>50</option>
+      </select>
+      <button id="search">Search</button>
+    </section>
+
+    <div id="status">
+      <span>Ready!</span>
+      <img id="spinner" src="images/spinner.gif" style="display: none; height: 20px;" alt="Loading..." />
+      <div class="page-controls">
+        <button id="prev">Previous</button>
+        <button id="next">Next</button>
+      </div>
+    </div>
+
+    <section id="gif-container">
+      <div id="content">
+        <!-- GIF results render here -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 GIF Explorer | Made with Giphy API</p>
+  </footer>
+</body>
+
+</html>

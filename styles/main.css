@@ -1,0 +1,247 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(to bottom right, #e6f0ff, #f0f8ff);
+    color: #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(to right, #007acc, #00c2cb);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.navbar .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.navbar li button {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+    cursor: pointer;
+}
+
+.navbar li button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+/* controls */
+.controls {
+    background-color: #f0f9ff;
+    padding: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    border-bottom: 1px solid #ccc;
+}
+
+.controls input,
+.controls select {
+    padding: 0.5rem 1rem;
+    border: 2px solid #007acc;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.controls button {
+    background-color: #00b7b7;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.controls button:hover {
+    background-color: #009ea0;
+}
+
+
+/* status and page-controls */
+#status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background-color: #eaf6ff;
+    font-style: italic;
+    font-weight: bold;
+    color: #007acc;
+    flex-wrap: wrap;
+}
+
+.page-controls button {
+    background-color: #ffb84d;
+    color: #333;
+    border: none;
+    padding: 0.5rem 1rem;
+    margin-left: 0.5rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.page-controls button:hover {
+    background-color: #ff9900;
+}
+
+
+/* GIF Container */
+#gif-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    max-height: calc(100vh - 270px);
+}
+
+#content {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* exactly 5 per row */
+    gap: 1.2rem;
+}
+
+
+/* GIF 'boxes' */
+.result {
+    background-color: white;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.result:hover {
+    transform: translateY(-5px);
+}
+
+.result img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.result span {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+
+/* buttons inside GIF boxes */
+.copy-button,
+.favorite-button,
+.unfavorite-button {
+    margin-top: 6px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.copy-button {
+    background-color: #d4e4ff;
+    color: #003366;
+}
+
+.copy-button:hover {
+    background-color: #a6c8ff;
+}
+
+.favorite-button {
+    background-color: #ffd6d6;
+    color: #b30000;
+}
+
+.favorite-button:hover {
+    background-color: #ffb3b3;
+}
+
+.unfavorite-button {
+    background-color: #ffe4cc;
+    color: #994d00;
+}
+
+.unfavorite-button:hover {
+    background-color: #ffcc99;
+}
+
+
+/* footer */
+footer {
+    background-color: #007acc;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.85rem;
+}
+
+
+/* responsive Fixes */
+@media (max-width: 480px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #content {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+
+    .controls input,
+    .controls select,
+    .controls button {
+        width: 100%;
+    }
+}
